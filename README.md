@@ -18,11 +18,13 @@ $$C = e^{-rT} \mathbb{E}^{\mathbb{Q}}[\max(S_T - K, 0)]$$
 The engine simulates 50,000 independent price paths to converge on this expected value using the Law of Large Numbers.
 
 ## Implementation Details
-* **Algorithm:** Euler-Maruyama discretization for path generation.
-* **Variance Reduction:** Standard `numpy` vectorization is utilized for heavy matrix operations, avoiding slow iterative loops.
-* **Validation:** The Monte Carlo output is dynamically verified against the precise Black-Scholes equation, typically achieving a pricing error margin of less than $0.05.
+* **Algorithm:** exact GBM solution on a time grid (no discretisation error for European payoffs).
+* **Performance:** NumPy vectorisation in Python; the same simulation loop also exists in C++ (pybind11, `fast_engine.cpp`).
+* **Validation:** a unit test checks the Black-Scholes price and that the Monte Carlo price lands within 0.25 of it (standard error is about 0.07 with 50,000 paths).
 
 ## How to Run
 ```bash
-pip install numpy pandas matplotlib scipy
+pip install numpy pandas matplotlib scipy pytest
 python monte_carlo_pricer.py
+python -m pytest -q
+```
