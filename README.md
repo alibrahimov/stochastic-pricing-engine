@@ -1,4 +1,5 @@
 # Stochastic Pricing Engine: Monte Carlo & Black-Scholes
+![CI](https://github.com/alibrahimov/stochastic-pricing-engine/actions/workflows/ci.yml/badge.svg)
 
 ## Overview
 This project implements an object-oriented derivatives pricing engine in Python. It simulates asset price trajectories using Geometric Brownian Motion (GBM) and uses these stochastic paths to price European Call options via Monte Carlo methods. The numerical results are then benchmarked against the analytical Black-Scholes closed-form solution.
@@ -24,7 +25,9 @@ The engine simulates 50,000 independent price paths to converge on this expected
 
 ## How to Run
 ```bash
-pip install numpy pandas matplotlib scipy pytest
+git clone https://github.com/alibrahimov/stochastic-pricing-engine.git
+cd stochastic-pricing-engine
+pip install -r requirements.txt
 python monte_carlo_pricer.py
 python -m pytest -q
 ```
