@@ -1,0 +1,7 @@
+Option,Paths,NumPy (s),"C++, 1 thread (s)","C++, 2 threads (s)","Speed-up, 1 thread","Speed-up, 2 threads"
+European call,10000,0.0439,0.0428,0.0206,1.0256,2.1351
+European call,50000,0.3072,0.2158,0.1065,1.4237,2.8848
+European call,200000,1.2546,0.7846,0.4317,1.599,2.9063
+Arithmetic Asian call,10000,0.0441,0.0587,0.0301,0.7517,1.4659
+Arithmetic Asian call,50000,0.3683,0.2406,0.1539,1.5306,2.3936
+Arithmetic Asian call,200000,1.4888,0.959,0.6116,1.5523,2.4343

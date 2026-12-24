@@ -1,0 +1,7 @@
+Option,Method,Price,Standard error
+European call,Black-Scholes,10.450584,
+European call,Monte Carlo,10.452616,0.066031
+European call,"Monte Carlo, C++",10.443707,0.065963
+Arithmetic Asian call,Monte Carlo,5.773978,0.035753
+Arithmetic Asian call,Monte Carlo + control variate,5.782776,0.001001
+Arithmetic Asian call,"Monte Carlo + control variate, C++",5.783098,0.001001

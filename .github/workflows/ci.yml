@@ -14,5 +14,9 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
-      - run: python -m py_compile monte_carlo_pricer.py
+      - run: python setup.py build_ext --inplace
+      - run: python -c "import mc_pricer_cpp"
       - run: python -m pytest -q
+      - run: python monte_carlo_pricer.py
+        env:
+          MPLBACKEND: Agg
